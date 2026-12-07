@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智能中台 UI 设计规范 · 一套可落地的设计契约</title>
+<meta name="description" content="智能中台 UI 设计规范：面向数据中台、BI 看板与企业后台的设计系统。包含设计原则、色彩、字体、间距、形状、按钮、表单、卡片、数据展示、反馈状态、响应式与设计令牌。">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="智能中台 UI 设计规范">
+<meta property="og:description" content="把色彩、排版、间距、组件与交互状态收敛为可复用的设计令牌。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232563eb'/%3E%3Cpath d='M11 22V10h11M11 16h8' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<!-- ============ SVG 图标精灵（Lucide 风格，24 网格 / stroke 2） ============ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7h2c3 0 5.5-2.5 5.5-5.5C22 6 17.5 2 12 2z"/><circle cx="13.5" cy="6.8" r=".7"/><circle cx="17.2" cy="10.6" r=".7"/><circle cx="8.6" cy="7.8" r=".7"/><circle cx="6.8" cy="12.6" r=".7"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+  <symbol id="i-radius" viewBox="0 0 24 24"><path d="M4 20V10a6 6 0 0 1 6-6h10"/><circle cx="4" cy="20" r="1.3"/><circle cx="20" cy="4" r="1.3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6l1-8z"/></symbol>
+  <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10.5 19 5 3z"/></symbol>
+  <symbol id="i-form" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 8h8M8 12h5M8 16h3"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 6-3 6-3 8h18c0-2-3-2-3-8M10 21h4"/></symbol>
+  <symbol id="i-check-square" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12.2l2.7 2.8L16.2 9"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M9 18l-6-6 6-6M15 6l6 6-6 6"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 4.9L18.8 9.8l-4.9 1.9L12 16.6l-1.9-4.9L5.2 9.8l4.9-1.9L12 3z"/><path d="M18.4 15l.8 2.1 2.2.8-2.2.8-.8 2.1-.8-2.1-2.2-.8 2.2-.8.8-2.1z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l9 17H3l9-17zM12 9v5M12 17.4v.1"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 12h5l2 3h4l2-3h5M5 4h14l2 8v8H3v-8l2-8z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V4h12"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M6 10l6-6 6 6"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 5.2a3.5 3.5 0 0 1 0 6.6M18.5 20a6.6 6.6 0 0 0-2-4.6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M18 6h2M4 12h4M12 12h8M4 18h11M20 18h0"/><circle cx="15.5" cy="6" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="17.5" cy="18" r="2.2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4z"/><path d="M4 17a3 3 0 0 1 3-3h11"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8 8M18 14v6H4V6h6"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M11 21H6l5-9H7l7-9-2 7h4l-5 11z"/></symbol>
+</svg>
+
+<div class="app">
+
+  <!-- ============ 侧边导航 ============ -->
+  <aside class="sidebar" aria-label="规范目录">
+    <div class="sidebar__brand">
+      <div class="logo" aria-hidden="true">智</div>
+      <div>
+        <div class="brand__name">智能中台 UI 规范</div>
+        <div class="brand__meta">v1.0 / 2026</div>
+      </div>
+    </div>
+
+    <nav class="nav" id="sidebarNav">
+      <div class="nav__group">
+        <p class="nav__title" style="--dot:#2563eb">概览</p>
+        <a class="nav__link" href="#principles"><svg class="ic"><use href="#i-compass"></use></svg>设计原则</a>
+      </div>
+      <div class="nav__group">
+        <p class="nav__title" style="--dot:#10b981">基础</p>
+        <a class="nav__link" href="#color"><svg class="ic"><use href="#i-palette"></use></svg>色彩系统</a>
+        <a class="nav__link" href="#type"><svg class="ic"><use href="#i-type"></use></svg>字体与排版</a>
+        <a class="nav__link" href="#space"><svg class="ic"><use href="#i-grid"></use></svg>间距与栅格</a>
+        <a class="nav__link" href="#shape"><svg class="ic"><use href="#i-radius"></use></svg>形状与深度</a>
+        <a class="nav__link" href="#motion"><svg class="ic"><use href="#i-zap"></use></svg>动效节奏</a>
+      </div>
+      <div class="nav__group">
+        <p class="nav__title" style="--dot:#8b5cf6">组件</p>
+        <a class="nav__link" href="#button"><svg class="ic"><use href="#i-pointer"></use></svg>按钮</a>
+        <a class="nav__link" href="#form"><svg class="ic"><use href="#i-form"></use></svg>表单</a>
+        <a class="nav__link" href="#card"><svg class="ic"><use href="#i-card"></use></svg>卡片族</a>
+        <a class="nav__link" href="#data"><svg class="ic"><use href="#i-chart"></use></svg>数据展示</a>
+        <a class="nav__link" href="#feedback"><svg class="ic"><use href="#i-bell"></use></svg>反馈与状态</a>
+      </div>
+      <div class="nav__group">
+        <p class="nav__title" style="--dot:#f59e0b">规范</p>
+        <a class="nav__link" href="#states"><svg class="ic"><use href="#i-check-square"></use></svg>交互状态</a>
+        <a class="nav__link" href="#responsive"><svg class="ic"><use href="#i-monitor"></use></svg>响应式</a>
+        <a class="nav__link" href="#tokens"><svg class="ic"><use href="#i-code"></use></svg>令牌与代码</a>
+      </div>
+      <div class="nav__group">
+        <p class="nav__title" style="--dot:#06b6d4">关于</p>
+        <a class="nav__link" href="#about"><svg class="ic"><use href="#i-sparkles"></use></svg>项目说明</a>
+      </div>
+    </nav>
+
+    <div class="sidebar__foot">
+      个人维护的设计契约<br>随实践迭代 · 最后更新 2026.11
+    </div>
+  </aside>
+
+  <div class="main">
+
+    <!-- ============ 移动端顶栏 ============ -->
+    <header class="topbar">
+      <div class="topbar__id">
+        <div class="logo" aria-hidden="true">智</div>
+        <span class="topbar__name">智能中台 UI 设计规范</span>
+      </div>
+      <button class="icon-btn" id="menuOpen" aria-label="打开目录" aria-expanded="false" aria-controls="mobileNav">
+        <svg class="ic" style="width:18px;height:18px"><use href="#i-menu"></use></svg>
+      </button>
+    </header>
+
+    <main id="main">
+
+      <!-- ============ Hero ============ -->
+      <section class="hero">
+        <div class="hero__glow"></div>
+        <div class="hero__grid"></div>
+        <span class="dot-float dot-float--a"></span>
+        <span class="dot-float dot-float--b"></span>
+        <span class="dot-float dot-float--c"></span>
+
+        <div class="hero__inner">
+          <span class="eyebrow"><i class="eyebrow__dot"></i>Zhongtai Design System · v1.0</span>
+          <h1>智能中台 <em>UI 设计规范</em></h1>
+          <p class="hero__sub">
+            一份可直接落地到代码的设计契约。把色彩、排版、间距、组件与交互状态收敛为可复用的设计令牌，
+            让数据中台、BI 看板与企业后台在同一套视觉语言下运转。
+          </p>
+
+          <div class="hero__tags">
+            <span class="chip"><svg class="ic"><use href="#i-database"></use></svg>面向数据产品</span>
+            <span class="chip"><svg class="ic"><use href="#i-palette"></use></svg>亮色 · 蓝色主色</span>
+            <span class="chip chip--mono">React + Tailwind + Recharts</span>
+            <span class="chip chip--mono">4px 基准网格</span>
+          </div>
+
+          <div class="hero__cta">
+            <a class="btn btn--primary btn--lg" href="#principles">
+              开始阅读<svg class="ic"><use href="#i-arrow-right"></use></svg>
+            </a>
+            <a class="btn btn--secondary btn--lg" href="#tokens">
+              <svg class="ic"><use href="#i-code"></use></svg>查看设计令牌
+            </a>
+          </div>
+
+          <div class="hero__stats">
+            <div class="stat">
+              <div class="stat__num" data-count="48">48</div>
+              <div class="stat__label">核心令牌</div>
+            </div>
+            <div class="stat">
+              <div class="stat__num" data-count="30" data-suffix="+">30+</div>
+              <div class="stat__label">组件示例</div>
+            </div>
+            <div class="stat">
+              <div class="stat__num" data-count="7">7</div>
+              <div class="stat__label">交互状态</div>
+            </div>
+            <div class="stat">
+              <div class="stat__num" data-count="4">4</div>
+              <div class="stat__label">响应式断点</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 01 设计原则 ============ -->
+      <section class="section" id="principles">
+        <div class="section__inner">
+          <div class="sec-head">
+            <div>
+              <span class="sec-head__num">01 / PRINCIPLES</span>
+              <h2><svg class="ic"><use href="#i-compass"></use></svg>设计原则</h2>
+              <p>五条原则决定所有取舍。当「更好看」与规范冲突时，以这份契约为准——优先级顺序本身就是设计决策的一部分。</p>
+            </div>
+            <div class="sec-head__aside">
+              <a class="anchor-link" href="#principles" aria-label="本节链接"><svg class="ic"><use href="#i-external"></use></svg></a>
+            </div>
+          </div>
+
+          <div class="grid g3">
+            <article class="card card--hover principle reveal" style="--tint:#eff6ff;--ink:#2563eb">
+              <div class="principle__no">01</div>
+              <div class="principle__icon"><svg class="ic"><use href="#i-chart"></use></svg></div>
+              <h3>数据优先</h3>
+              <p>视觉服务于信息读取。任何装饰都不得与数据争夺注意力，图表底色永远是白，网格线永远最淡。</p>
+            </article>
+
+            <article class="card card--hover principle reveal" style="--tint:#f0f9ff;--ink:#0284c7;--d:60ms">
+              <div class="principle__no">02</div>
+              <div class="principle__icon"><svg class="ic"><use href="#i-palette"></use></svg></div>
+              <h3>克制用色</h3>
+              <p>蓝色只用于「可操作」与「已选中」，其余区域一律中性灰。每屏蓝色焦点不超过 3 处。</p>
+            </article>
+
+            <article class="card card--hover principle reveal" style="--tint:#f5f3ff;--ink:#7c3aed;--d:120ms">
+              <div class="principle__no">03</div>
+              <div class="principle__icon"><svg class="ic"><use href="#i-type"></use></svg></div>
+              <h3>层级清晰</h3>
+              <p>页面标题 → 区块标题 → 卡片标题 → 正文 → 辅助说明，字号与字重同步递减，一眼可辨。</p>
+            </article>
+
+            <article class="card card--hover principle reveal" style="--tint:#ecfdf5;--ink:#059669;--d:180ms">
+              <div class="principle__no">04</div>
+              <div class="principle__icon"><svg class="ic"><use href="#i-grid"></use></svg></div>
+              <h3>节奏一致</h3>
+              <p>间距、圆角、阴影只用登记在册的档位。不做「差不多」的微调，是专业与随手的分界线。</p>
+            </article>
+
+            <article class="card card--hover principle reveal" style="--tint:#fffbeb;--ink:#b45309;--d:240ms">
+              <div class="principle__no">05</div>
+              <div class="principle__icon"><svg class="ic"><use href="#i-check-square"></use></svg></div>
+              <h3>状态完整</h3>
+              <p>任何交互元素都必须定义默认、悬停、聚焦、按下、禁用、加载、错误七种状态，缺一不可。</p>
+            </article>
+
+            <article class="card card--hover principle reveal" style="--tint:#f8fafc;--ink:#475569;--d:300ms">
+              <div class="principle__no">06</div>
+              <div class="principle__icon"><svg class="ic"><use href="#i-shield"></use></svg></div>
+              <h3>可访问性底线</h3>
+              <p>正文对比度 ≥ 4.5:1，触摸目标 ≥ 44px，键盘可达、状态不只靠颜色表达。</p>
+            </article>
+          </div>
+
+          <div class="split-2 mt-6">
+            <div class="card card--pad reveal">
+              <div class="card-title">
+                <h3>优先级裁决<small>conflict resolution</small></h3>
+                <span class="badge badge--info">有冲突时</span>
+              </div>
+              <ol class="ladder">
+                <li><span><strong>本规范有明确约定的</strong> → 一律按规范执行，不自行发挥。</span></li>
+                <li><span><strong>规范未覆盖的</strong> → 自行判断，但不得新增色板外色值、破坏 4px 基准、引入新圆角层级。</span></li>
+                <li><span><strong>规范明确禁止的</strong> → 不得以「更美观」为由绕过。</span></li>
+                <li><span><strong>仍有歧义</strong> → 就近类比已有组件，优先复用而非新建。</span></li>
+              </ol>
+            </div>
+
+            <div class="card card--pad reveal" style="--d:80ms">
+              <div class="card-title">
+                <h3>适用与不适用<small>scope</small></h3>
+                <span class="badge badge--neutral">边界</span>
+              </div>
+              <ul class="fit-list fit-list--yes">
+                <li><svg class="ic"><use href="#i-check"></use></svg>数据中台、BI 看板、SaaS 控制台、指标监控</li>
+                <li><svg class="ic"><use href="#i-check"></use></svg>AI 对话、知识图谱管理、企业级后台表单</li>
+              </ul>
+              <ul class="fit-list fit-list--no mt-4">
+                <li><svg class="ic"><use href="#i-x"></use></svg>营销落地页、电商前台</li>
+                <li><svg class="ic"><use href="#i-x"></use></svg>内容社区、游戏娱乐界面</li>
+              </ul>
+              <p class="note mt-4">后者的场景需要更强的情绪表达，与本规范「理性、克制」的基调天然冲突。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 02 色彩系统 ============ -->
+      <section class="section" id="color">
+        <div class="section__inner">
+          <div class="sec-head">
+            <div>
+              <span class="sec-head__num">02 / COLOR</span>
+              <h2><svg class="ic"><use href="#i-palette"></use></svg>色彩系统</h2>
+              <p>14 个语义色令牌 + 10 级中性阶 + 5 组语义色对 + 8 色图表色板。全部色值可点击复制。</p>
+            </div>
+            <div class="sec-head__aside">
+              <a class="anchor-link" href="#color" aria-label="本节链接"><svg class="ic"><use href="#i-external"></use></svg></a>
+            </div>
+          </div>
+
+          <p class="eyebrow-label" style="margin-bottom:10px">语义令牌 · semantic tokens</p>
+          <div class="grid g5">
+            <button class="swatch reveal" data-copy="#2563eb" style="--sw:#2563eb">
+              <span class="swatch__color"></span>
+              <span class="swatch__name">Primary</span>
+              <span class="swatch__hex">#2563eb</span>
+              <span class="swatch__use">品牌主色 / 主按钮</span>
+            </button>
+            <button class="swatch reveal" data-copy="#1d4ed8" style="--sw:#1d4ed8;--d:40ms">
+              <span class="swatch__color"></span>
+              <span class="swatch__name">Primary Hover</span>
+              <span class="swatch__hex">#1d4ed8</span>
+              <span class="swatch__use">主按钮悬停</span>
+            </button>
+            <button class="swatch reveal" data-copy="#0f172a" style="--sw:#0f172a;--d:80ms">
+              <span class="swatch__color"></span>
+              <span class="swatch__name">Foreground</span>
+              <span class="swatch__hex">#0f172a</span>
+              <span class="swatch__use">主要文本</span>
+            </button>
+            <button class="swatch reveal" data-copy="#f8fafc" style="--sw:#f8fafc;--d:120ms">
+              <span class="swatch__color"></span>
+              <span class="swatch__name">Background</span>
+              <span class="swatch__hex">#f8fafc</span>
+              <span class="swatch__use">功能页底色</span>
+            </button>
+            <button class="swatch reveal" data-copy="#f6f9ff" style="--sw:#f6f9ff;--d:160ms">
+              <span class="swatch__color"></span>
+              <span class="swatch__name">Workbench</span>
+              <span class="swatch__hex">#f6f9ff</span>
+              <span class="swatch__use">首页 / 工作台</span>
+            </button>
+            <button class="swatch reveal" data-copy="#ffffff" style="--sw:#ffffff">
+              <span class="swatch__color"></span>
+              <span class="swatch__name">Card</span>
+              <span class="swatch__hex">#ffffff</span>
+              <span class="swatch__use">卡片 / 面板底</span>
+            </button>
+            <button class="swatch reveal" data-copy="#64748b" style="--sw:#64748b;--d:40ms">
+              <span class="swatch__color"></span>
+              <span class="swatch__name">Secondary</span>
+              <span class="swatch__hex">#64748b</span>
+              <span class="swatch__use">次要文字 / 图标</span>
+            </button>
+            <button class="swatch reveal" data-copy="#94a3b8" style="--sw:#94a3b8;--d:80ms">
+              <span class="swatch__color"></span>
+              <span class="swatch__name">Muted FG</span>
+              <span class="swatch__hex">#94a3b8</span>
+              <span class="swatch__use">占位 / 辅助说明</span>
+            </button>
+            <button class="swatch reveal" data-copy="#f1f5f9" style="--sw:#f1f5f9;--d:120ms">
+              <span class="swatch__color"></span>
+              <span class="swatch__name">Muted</span>
+              <span class="swatch__hex">#f1f5f9</span>
+              <span class="swatch__use">浅灰底 / 标签底</span>
+            </button>
+            <button class="swatch reveal" data-copy="#e2e8f0" style="--sw:#e2e8f0;--d:160ms">
+              <span class="swatch__color"></span>
+              <span class="swatch__name">Border</span>
+              <span class="swatch__hex">#e2e8f0</span>
+              <span class="swatch__use">分割线 / 边框</span>
+            </button>
+            <button class="swatch reveal" data-copy="#0ea5e9" style="--sw:#0ea5e9">
+              <span class="swatch__color"></span>
+              <span class="swatch__name">Accent</span>
+              <span class="swatch__hex">#0ea5e9</span>
+              <span class="swatch__use">装饰 / 图表</span>
+            </button>
+            <button class="swatch reveal" data-copy="#10b981" style="--sw:#10b981;--d:40ms">
+              <span class="swatch__color"></span>
+              <span class="swatch__name">Success</span>
+              <span class="swatch__hex">#10b981</span>
+              <span class="swatch__use">成功 / 正向增长</span>
+            </button>
+            <button class="swatch reveal" data-copy="#f59e0b" style="--sw:#f59e0b;--d:80ms">
+              <span class="swatch__color"></span>
+              <span class="swatch__name">Warning</span>
+              <span class="swatch__hex">#f59e0b</span>
+              <span class="swatch__use">警告 / 阈值临近</span>
+            </button>
+            <button class="swatch reveal" data-copy="#ef4444" style="--sw:#ef4444;--d:120ms">
+              <span class="swatch__color"></span>
+              <span class="swatch__name">Destructive</span>
+              <span class="swatch__hex">#ef4444</span>
+              <span class="swatch__use">危险 / 删除</span>
+            </button>
+          </div>
+
+          <div class="split-2 mt-6">
+            <div class="card card--pad reveal">
+              <div class="card-title">
+                <h3>中性阶<small>slate 50 → 900</small></h3>
+                <span class="badge badge--neutral">10 档</span>
+              </div>
+              <div class="scale">
+                <button class="scale__step" data-copy="#f8fafc" style="--sw:#f8fafc" aria-label="复制 slate-50"></button>
+                <button class="scale__step" data-copy="#f1f5f9" style="--sw:#f1f5f9" aria-label="复制 slate-100"></button>
+                <button class="scale__step" data-copy="#e2e8f0" style="--sw:#e2e8f0" aria-label="复制 slate-200"></button>
+                <button class="scale__step" data-copy="#cbd5e1" style="--sw:#cbd5e1" aria-label="复制 slate-300"></button>
+                <button class="scale__step" data-copy="#94a3b8" style="--sw:#94a3b8" aria-label="复制 slate-400"></button>
+                <button class="scale__step" data-copy="#64748b" style="--sw:#64748b" aria-label="复制 slate-500"></button>
+                <button class="scale__step" data-copy="#475569" style="--sw:#475569" aria-label="复制 slate-600"></button>
+                <button class="scale__step" data-copy="#334155" style="--sw:#334155" aria-label="复制 slate-700"></button>
+                <button class="scale__step" data-copy="#1e293b" style="--sw:#1e293b" aria-label="复制 slate-800"></button>
+                <button class="scale__step" data-copy="#0f172a" style="--sw:#0f172a" aria-label="复制 slate-900"></button>
+              </div>
+              <div class="scale__labels" aria-hidden="true">
+                <span>50</span><span>100</span><span>200</span><span>300</span><span>400</span>
+                <span>500</span><span>600</span><span>700</span><span>800</span><span>900</span>
+              </div>
+              <p class="note mt-4">文字色随层级每降一级暗度减一档；背景只在 50 / 100 / white 三档间切换，200 以上只用于进度条轨道。</p>
+            </div>
+
+            <div class="card card--pad reveal" style="--d:80ms">
+              <div class="card-title">
+                <h3>语义色对<small>bg-50 + text-600 + border-200</small></h3>
+                <span class="badge badge--neutral">成对使用</span>
+              </div>
+              <div class="pair" style="--c:#10b981">
+                <span class="pair__label"><i class="pair__dot"></i>成功</span>
+                <div class="pair__body">
+                  <span class="tone tone--success">正常状态<span class="tone__swatch">#047857</span></span>
+                  <span class="tone tone--success">+12.4%<span class="tone__swatch">bg #ecfdf5</span></span>
+                </div>
+              </div>
+              <div class="pair" style="--c:#f59e0b">
+                <span class="pair__label"><i class="pair__dot"></i>警告</span>
+                <div class="pair__body">
+                  <span class="tone tone--warning">口径待确认<span class="tone__swatch">#b45309</span></span>
+                  <span class="tone tone--warning">阈值 85%<span class="tone__swatch">border #fde68a</span></span>
+                </div>
+              </div>
+              <div class="pair" style="--c:#ef4444">
+                <span class="pair__label"><i class="pair__dot"></i>危险</span>
+                <div class="pair__body">
+                  <span class="tone tone--danger">同步失败<span class="tone__swatch">#be123c</span></span>
+                  <span class="tone tone--danger">删除后不可恢复<span class="tone__swatch">#fff1f2</span></span>
+                </div>
+              </div>
+              <div class="pair" style="--c:#2563eb">
+                <span class="pair__label"><i class="pair__dot"></i>信息</span>
+                <div class="pair__body">
+                  <span class="tone tone--info">引导提示<span class="tone__swatch">#1d4ed8</span></span>
+                  <span class="tone tone--info">新增 3 条血缘<span class="tone__swatch">#eff6ff</span></span>
+                </div>
+              </div>
+              <div class="pair" style="--c:#94a3b8">
+                <span class="pair__label"><i class="pair__dot"></i>中性</span>
+                <div class="pair__body">
+                  <span class="tone tone--neutral">默认徽章<span class="tone__swatch">#64748b</span></span>
+                  <span class="tone tone--neutral">未分类<span class="tone__swatch">#f1f5f9</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-2 mt-4">
+            <div class="card card--pad reveal">
+              <div class="card-title">
+                <h3>图表色板<small>8 色 · 按序取用</small></h3>
+                <span class="badge badge--info">同指标同色</span>
+              </div>
+              <div class="palette">
+                <button class="palette__item" data-copy="#60a5fa"><span class="palette__chip" style="--sw:#60a5fa"></span><span class="palette__no">01</span><span class="palette__name">blue-400</span></button>
+                <button class="palette__item" data-copy="#34d399"><span class="palette__chip" style="--sw:#34d399"></span><span class="palette__no">02</span><span class="palette__name">emerald-400</span></button>
+                <button class="palette__item" data-copy="#a78bfa"><span class="palette__chip" style="--sw:#a78bfa"></span><span class="palette__no">03</span><span class="palette__name">violet-400</span></button>
+                <button class="palette__item" data-copy="#f59e0b"><span class="palette__chip" style="--sw:#f59e0b"></span><span class="palette__no">04</span><span class="palette__name">amber-500</span></button>
+                <button class="palette__item" data-copy="#f87171"><span class="palette__chip" style="--sw:#f87171"></span><span class="palette__no">05</span><span class="palette__name">red-400</span></button>
+                <button class="palette__item" data-copy="#22d3ee"><span class="palette__chip" style="--sw:#22d3ee"></span><span class="palette__no">06</span><span class="palette__name">cyan-400</span></button>
+                <button class="palette__item" data-copy="#f472b6"><span class="palette__chip" style="--sw:#f472b6"></span><span class="palette__no">07</span><span class="palette__name">pink-400</span></button>
+                <button class="palette__item" data-copy="#a3e635"><span class="palette__chip" style="--sw:#a3e635"></span><span class="palette__no">08</span><span class="palette__name">lime-400</span></button>
+              </div>
+              <p class="note mt-4">同一图表内不得跳序取色（必须 1→2→3…），跨图表保持一致，保证「同指标同颜色」的认知连续性。</p>
+            </div>
+
+            <div class="card card--pad reveal" style="--d:80ms">
+              <div class="card-title">
+                <h3>色彩规则<small>three tiers</small></h3>
+              </div>
+              <div class="rules">
+                <div class="rule rule--must"><span class="rule__mark">✓</span><span>一切颜色走 CSS 变量或语义类，禁止硬编码色值（图表 / 画布 / SVG 填充例外）。</span></div>
+                <div class="rule rule--must"><span class="rule__mark">✓</span><span>卡片 = <code>bg-white</code> + <code>shadow-sm</code> + <code>border</code> 三件套，缺一不可。</span></div>
+                <div class="rule rule--must"><span class="rule__mark">✓</span><span>语义色永远成对出现，不单独使用背景色或文字色。</span></div>
+                <div class="rule rule--may"><span class="rule__mark">!</span><span>允许 Hero / 装饰区使用径向渐变光晕，透明度 ≤ 0.22。</span></div>
+                <div class="rule rule--may"><span class="rule__mark">!</span><span>允许能力卡片用 accent 色做 12%–15% 透明度的图标底。</span></div>
+                <div class="rule rule--no"><span class="rule__mark">✕</span><span>禁止使用色板外的色值，禁止语义色混用（成功不用绿以外的颜色）。</span></div>
+                <div class="rule rule--no"><span class="rule__mark">✕</span><span>禁止文字与背景对比度低于 4.5:1（大字号 ≥ 3:1，WCAG AA）。</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 03 字体与排版 ============ -->
+      <section class="section" id="type">
+        <div class="section__inner">
+          <div class="sec-head">
+            <div>
+              <span class="sec-head__num">03 / TYPOGRAPHY</span>
+              <h2><svg class="ic"><use href="#i-type"></use></svg>字体与排版</h2>
+              <p>最多两种字体族，10 级字阶。全局正文默认 14px，不因「看起来小」而放大。</p>
+            </div>
+            <div class="sec-head__aside">
+              <a class="anchor-link" href="#type" aria-label="本节链接"><svg class="ic"><use href="#i-external"></use></svg></a>
+            </div>
+          </div>
+
+          <div class="split-2">
+            <div class="card font-card reveal">
+              <div class="card-title" style="margin-bottom:2px">
+                <h3>Inter<small>sans · 正文与标题</small></h3>
+                <span class="badge badge--info">主字体</span>
+              </div>
+              <div class="font-card__specimen">Aa 智能 2026</div>
+              <p class="note">中文回退 PingFang SC（macOS）/ Microsoft YaHei（Windows），数字启用等宽特性保证表格纵向对齐。</p>
+              <code class="font-card__stack">"Inter", "PingFang SC", system-ui, sans-serif</code>
+            </div>
+
+            <div class="card font-card font-card--mono reveal" style="--d:80ms">
+              <div class="card-title" style="margin-bottom:2px">
+                <h3>JetBrains Mono<small>mono · 数值与代码</small></h3>
+                <span class="badge badge--neutral">辅助</span>
+              </div>
+              <div class="font-card__specimen">1,284.60</div>
+              <p class="note">用于代码、ID、指标数值与序号。与正文形成明确视觉区分，避免数字与汉字混排时跳字。</p>
+              <code class="font-card__stack">"JetBrains Mono", ui-monospace, Menlo, monospace</code>
+            </div>
+          </div>
+
+          <div class="card card--pad mt-4 reveal">
+            <div class="card-title">
+              <h3>字号层级<small>type scale</small></h3>
+              <span class="badge badge--neutral">10 级</span>
+            </div>
+            <div class="type-row">
+              <div class="type-row__tag">Display<span>48px</span></div>
+              <div class="type-row__specimen" style="font-size:48px;font-weight:800;line-height:1.15;letter-spacing:-.03em">智能中台</div>
+              <div class="type-row__meta">48 / 1.15 / 800<br>首页主标题 · 全页仅 1 处</div>
+            </div>
+            <div class="type-row">
+              <div class="type-row__tag">H1<span>30px</span></div>
+              <div class="type-row__specimen" style="font-size:30px;font-weight:700;line-height:1.25;letter-spacing:-.02em">指标体系总览</div>
+              <div class="type-row__meta">30 / 1.25 / 700<br>页面主标题</div>
+            </div>
+            <div class="type-row">
+              <div class="type-row__tag">H2<span>24px</span></div>
+              <div class="type-row__specimen" style="font-size:24px;font-weight:700;line-height:1.3;letter-spacing:-.02em">近 7 日查询趋势</div>
+              <div class="type-row__meta">24 / 1.3 / 700<br>区块标题</div>
+            </div>
+            <div class="type-row">
+              <div class="type-row__tag">H3<span>20px</span></div>
+              <div class="type-row__specimen" style="font-size:20px;font-weight:600;line-height:1.35">数据源健康度</div>
+              <div class="type-row__meta">20 / 1.35 / 600<br>小组标题</div>
+            </div>
+            <div class="type-row">
+              <div class="type-row__tag">H4<span>16px</span></div>
+              <div class="type-row__specimen" style="font-size:16px;font-weight:700;line-height:1.4">口径与血缘</div>
+              <div class="type-row__meta">16 / 1.4 / 700<br>卡片标题</div>
+            </div>
+            <div class="type-row">
+              <div class="type-row__tag">Lead<span>16px</span></div>
+              <div class="type-row__specimen" style="font-size:16px;font-weight:400;line-height:1.6;color:#475569">统一口径后，指标复用率提升 37%。</div>
+              <div class="type-row__meta">16 / 1.6 / 400<br>引导文案</div>
+            </div>
+            <div class="type-row">
+              <div class="type-row__tag">Body<span>14px</span></div>
+              <div class="type-row__specimen" style="font-size:14px;font-weight:400;line-height:1.6;color:#334155">正文、表格内容。全站默认字号，每行中文不超过 38 字。</div>
+              <div class="type-row__meta">14 / 1.6 / 400<br>全站默认</div>
+            </div>
+            <div class="type-row">
+              <div class="type-row__tag">Caption<span>12px</span></div>
+              <div class="type-row__specimen" style="font-size:12px;font-weight:400;line-height:1.5;color:#64748b">辅助说明、时间戳与版权信息，最小不低于 12px。</div>
+              <div class="type-row__meta">12 / 1.5 / 400<br>辅助说明</div>
+            </div>
+            <div class="type-row">
+              <div class="type-row__tag">Eyebrow<span>11px</span></div>
+              <div class="type-row__specimen" style="font-size:11px;font-weight:700;line-height:1.4;letter-spacing:.1em;text-transform:uppercase;color:#64748b">METRIC · KPI 名称</div>
+              <div class="type-row__meta">11 / 1.4 / 700<br>大写 + 字距</div>
+            </div>
+            <div class="type-row">
+              <div class="type-row__tag">Micro<span>10px</span></div>
+              <div class="type-row__specimen" style="font-size:10px;font-weight:500;line-height:1.3;color:#94a3b8">仅用于图表内极小趋势标注</div>
+              <div class="type-row__meta">10 / 1.3 / 500<br>仅图表内</div>
+            </div>
+          </div>
+
+          <div class="grid g4 mt-4">
+            <div class="card card--tight" style="--i:0">
+              <span class="eyebrow-label">700 · Bold</span>
+              <p style="margin-top:6px;font-size:13px;color:#475569">页面标题、区块标题、按钮文字、卡片标题。</p>
+            </div>
+            <div class="card card--tight" style="--i:1">
+              <span class="eyebrow-label">900 · Black</span>
+              <p style="margin-top:6px;font-size:13px;color:#475569">表单标签、胶囊 Tab 等「需要一眼锁定」的短标签。</p>
+            </div>
+            <div class="card card--tight" style="--i:2">
+              <span class="eyebrow-label">600 · Semibold</span>
+              <p style="margin-top:6px;font-size:13px;color:#475569">表头、数据数值（配等宽字体）、次级标题。</p>
+            </div>
+            <div class="card card--tight" style="--i:3">
+              <span class="eyebrow-label">400 · Regular</span>
+              <p style="margin-top:6px;font-size:13px;color:#475569">正文与长文本。段落正文一律不超过 500。</p>
+            </div>
+          </div>
+
+          <div class="card card--pad mt-4 reveal">
+            <div class="card-title"><h3>排版规则<small>typography rules</small></h3></div>
+            <div class="rules">
+              <div class="rule rule--must"><span class="rule__mark">✓</span><span>数据数值用 <code>font-mono</code> + <code>tabular-nums</code>，与汉字形成视觉区分。</span></div>
+              <div class="rule rule--must"><span class="rule__mark">✓</span><span>标题层级不跳级：H2 之下不直接放 H4。</span></div>
+              <div class="rule rule--no"><span class="rule__mark">✕</span><span>禁止超过 2 种字体族，禁止用 700 以上字重排段落正文。</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 04 间距与栅格 ============ -->
+      <section class="section" id="space">
+        <div class="section__inner">
+          <div class="sec-head">
+            <div>
+              <span class="sec-head__num">04 / SPACING</span>
+              <h2><svg class="ic"><use href="#i-grid"></use></svg>间距与栅格</h2>
+              <p>全站 4px 基准网格，所有间距为 4 的整数倍。下方色块为真实像素尺寸，可直观感知节奏。</p>
+            </div>
+            <div class="sec-head__aside">
+              <a class="anchor-link" href="#space" aria-label="本节链接"><svg class="ic"><use href="#i-external"></use></svg></a>
+            </div>
+          </div>
+
+          <div class="split-2">
+            <div class="card card--pad reveal">
+              <div class="card-title">
+                <h3>间距标尺<small>4 → 48px</small></h3>
+                <span class="badge badge--neutral">8 档</span>
+              </div>
+              <div class="sp-row"><span class="sp-label">xs<code>p-1</code></span><span class="sp-block" style="--v:4px"></span><span class="sp-value">4</span></div>
+              <div class="sp-row"><span class="sp-label">sm<code>p-2</code></span><span class="sp-block" style="--v:8px"></span><span class="sp-value">8</span></div>
+              <div class="sp-row"><span class="sp-label">md<code>p-3</code></span><span class="sp-block" style="--v:12px"></span><span class="sp-value">12</span></div>
+              <div class="sp-row"><span class="sp-label">lg<code>p-4</code></span><span class="sp-block" style="--v:16px"></span><span class="sp-value">16</span></div>
+              <div class="sp-row"><span class="sp-label">xl<code>p-5</code></span><span class="sp-block" style="--v:20px"></span><span class="sp-value">20</span></div>
+              <div class="sp-row"><span class="sp-label">2xl<code>p-6</code></span><span class="sp-block" style="--v:24px"></span><span class="sp-value">24</span></div>
+              <div class="sp-row"><span class="sp-label">3xl<code>p-8</code></span><span class="sp-block" style="--v:32px"></span><span class="sp-value">32</span></div>
+              <div class="sp-row"><span class="sp-label">4xl<code>mt-12</code></span><span class="sp-block" style="--v:48px"></span><span class="sp-value">48</span></div>
+            </div>
+
+            <div class="stack-4 reveal" style="--d:80ms">
+              <div class="card card--pad">
+                <div class="card-title"><h3>固定搭配<small>don't improvise</small></h3></div>
+                <ul class="fit-list fit-list--yes">
+                  <li><svg class="ic"><use href="#i-check"></use></svg>表单项之间 <code class="mono-inline">space-y-4</code>（16px）</li>
+                  <li><svg class="ic"><use href="#i-check"></use></svg>同行按钮之间 <code class="mono-inline">gap-3</code>（12px）</li>
+                  <li><svg class="ic"><use href="#i-check"></use></svg>卡片内边距 24px，紧凑卡片 16px</li>
+                  <li><svg class="ic"><use href="#i-check"></use></svg>Section 之间 20px，页面内边距 <code class="mono-inline">px-4 py-4 md:px-6</code></li>
+                </ul>
+              </div>
+
+              <div class="card card--pad">
+                <div class="card-title"><h3>栅格模式<small>12-column mental model</small></h3></div>
+                <div class="rules">
+                  <div class="rule rule--must"><span class="rule__mark">✓</span><span><code>grid-cols-1 md:grid-cols-2 xl:grid-cols-3</code> — 内容三列</span></div>
+                  <div class="rule rule--must"><span class="rule__mark">✓</span><span><code>grid-cols-2 md:grid-cols-4 xl:grid-cols-8</code> — KPI 行，最多 8 列</span></div>
+                  <div class="rule rule--must"><span class="rule__mark">✓</span><span><code>xl:grid-cols-[minmax(0,1.55fr)_400px]</code> — 主区 8 栏 + 侧栏 4 栏</span></div>
+                  <div class="rule rule--no"><span class="rule__mark">✕</span><span>禁止 <code>float</code> 布局、禁止嵌套超过 3 层卡片</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 05 形状与深度 ============ -->
+      <section class="section" id="shape">
+        <div class="section__inner">
+          <div class="sec-head">
+            <div>
+              <span class="sec-head__num">05 / SHAPE &amp; DEPTH</span>
+              <h2><svg class="ic"><use href="#i-radius"></use></svg>形状与深度</h2>
+              <p>圆角六档、阴影七层。记忆口诀：按钮 12、卡片 16、弹窗 24、能力卡 26、标签全圆。</p>
+            </div>
+            <div class="sec-head__aside">
+              <a class="anchor-link" href="#shape" aria-label="本节链接"><svg class="ic"><use href="#i-external"></use></svg></a>
+            </div>
+          </div>
+
+          <div class="card card--pad reveal">
+            <div class="card-title">
+              <h3>圆角体系<small>6 档 · 同类组件必须一致</small></h3>
+              <span class="badge badge--info">radius</span>
+            </div>
+            <div class="grid g6">
+              <div class="radius-cell"><span class="radius-shape" style="--r:8px"></span><b>8px</b><span>小控件 / Tab 内项</span></div>
+              <div class="radius-cell"><span class="radius-shape" style="--r:12px"></span><b>12px</b><span>按钮 / 输入框 / 导航项</span></div>
+              <div class="radius-cell"><span class="radius-shape" style="--r:16px"></span><b>16px</b><span>标准卡片 / 抽屉区块</span></div>
+              <div class="radius-cell"><span class="radius-shape" style="--r:24px"></span><b>24px</b><span>弹窗 / 玻璃面板</span></div>
+              <div class="radius-cell"><span class="radius-shape" style="--r:26px"></span><b>26px</b><span>能力卡片</span></div>
+              <div class="radius-cell"><span class="radius-shape" style="--r:9999px"></span><b>full</b><span>标签 / 徽章 / 状态点</span></div>
+            </div>
+          </div>
+
+          <div class="card card--pad mt-4 reveal">
+            <div class="card-title">
+              <h3>阴影层级<small>7 层 · 更远 = 更大更淡</small></h3>
+              <span class="badge badge--neutral">色相统一带蓝调</span>
+            </div>
+            <div class="grid g4">
+              <div class="shadow-cell"><div class="shadow-box" style="--s:var(--shadow-sm)">L1</div><p>0 1px 2px rgba(15,23,42,.04)<br>卡片默认</p></div>
+              <div class="shadow-cell"><div class="shadow-box" style="--s:var(--shadow-md)">L2</div><p>0 4px 12px rgba(15,23,42,.08)<br>卡片悬停</p></div>
+              <div class="shadow-cell"><div class="shadow-box" style="--s:var(--shadow-lg)">L3</div><p>0 8px 24px rgba(15,23,42,.12)<br>下拉 / Toast</p></div>
+              <div class="shadow-cell"><div class="shadow-box" style="--s:var(--shadow-blue)">L4</div><p>0 12px 32px rgba(37,99,235,.12)<br>蓝色发光</p></div>
+              <div class="shadow-cell"><div class="shadow-box" style="--s:var(--shadow-xl)">L5</div><p>0 16px 48px rgba(15,23,42,.16)<br>抽屉 / 模态</p></div>
+              <div class="shadow-cell"><div class="shadow-box" style="--s:var(--shadow-dialog)">L6</div><p>0 24px 80px rgba(15,23,42,.18)<br>删除确认弹窗</p></div>
+              <div class="shadow-cell"><div class="shadow-box" style="--s:var(--shadow-glow)">L7</div><p>0 8px 18px rgba(92,116,255,.18)<br>对话头像发光</p></div>
+            </div>
+            <p class="note mt-4">禁止 <code>rgba(0,0,0,.3)</code> 及以上重阴影；同一层级不得使用两种不同阴影。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 06 动效 ============ -->
+      <section class="section" id="motion">
+        <div class="section__inner">
+          <div class="sec-head">
+            <div>
+              <span class="sec-head__num">06 / MOTION</span>
+              <h2><svg class="ic"><use href="#i-zap"></use></svg>动效节奏</h2>
+              <p>动效只解释「状态变化」，不做装饰性循环动画。单次动效不超过 1.2s，并尊重 reduced-motion。</p>
+            </div>
+            <div class="sec-head__aside">
+              <a class="anchor-link" href="#motion" aria-label="本节链接"><svg class="ic"><use href="#i-external"></use></svg></a>
+            </div>
+          </div>
+
+          <div class="grid g4">
+            <div class="card timing reveal">
+              <div class="timing__head"><span class="timing__ms">150<span style="font-size:10px">ms</span></span><span class="timing__use">微交互</span></div>
+              <div class="timing__track"><div class="timing__bar" style="--t:1.6s"></div></div>
+              <p class="note">颜色、边框、透明度变化</p>
+            </div>
+            <div class="card timing reveal" style="--d:60ms">
+              <div class="timing__head"><span class="timing__ms">200<span style="font-size:10px">ms</span></span><span class="timing__use">状态切换</span></div>
+              <div class="timing__track"><div class="timing__bar" style="--t:1.9s"></div></div>
+              <p class="note">阴影、展开与折叠</p>
+            </div>
+            <div class="card timing reveal" style="--d:120ms">
+              <div class="timing__head"><span class="timing__ms">300<span style="font-size:10px">ms</span></span><span class="timing__use">位移</span></div>
+              <div class="timing__track"><div class="timing__bar" style="--t:2.4s"></div></div>
+              <p class="note">侧边栏、抽屉、卡片上浮</p>
+            </div>
+            <div class="card timing reveal" style="--d:180ms">
+              <div class="timing__head"><span class="timing__ms">900<span style="font-size:10px">ms</span></span><span class="timing__use">数据增长</span></div>
+              <div class="timing__track"><div class="timing__bar" style="--t:3.6s"></div></div>
+              <p class="note">数字滚动、进度条填充</p>
+            </div>
+          </div>
+
+          <div class="split-2 mt-4">
+            <div class="card card--pad reveal">
+              <div class="card-title"><h3>标准缓动<small>easing</small></h3></div>
+              <p class="note" style="font-size:12.5px">统一使用 <code>cubic-bezier(0.4, 0, 0.2, 1)</code>，即「快出慢入」的 Material 标准曲线。入场交错最多 6 个元素、总延迟 ≤ 360ms。</p>
+              <div class="rules mt-4">
+                <div class="rule rule--must"><span class="rule__mark">✓</span><span>所有交互元素至少带 <code>transition-colors</code>。</span></div>
+                <div class="rule rule--no"><span class="rule__mark">✕</span><span>禁止用动效替代加载说明，必须有文字或骨架屏。</span></div>
+              </div>
+            </div>
+            <div class="card card--pad reveal" style="--d:80ms">
+              <div class="card-title"><h3>组件级动效<small>component motion</small></h3></div>
+              <div class="rules">
+                <div class="rule rule--may"><span class="rule__mark">›</span><span>卡片 hover：<code>-translate-y-1</code> + 阴影 L1→L2，300ms。</span></div>
+                <div class="rule rule--may"><span class="rule__mark">›</span><span>抽屉：右侧 <code>translate-x-full → 0</code>，300ms，配 40% 遮罩。</span></div>
+                <div class="rule rule--may"><span class="rule__mark">›</span><span>按钮加载：保留宽度，仅替换文案为 14px Spinner。</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 07 按钮 ============ -->
+      <section class="section" id="button">
+        <div class="section__inner">
+          <div class="sec-head">
+            <div>
+              <span class="sec-head__num">07 / BUTTON</span>
+              <h2><svg class="ic"><use href="#i-pointer"></use></svg>按钮</h2>
+              <p>5 种变体 × 3 档尺寸，统一 12px 圆角。一屏只有一个 Primary，危险操作必须二次确认。</p>
+            </div>
+            <div class="sec-head__aside">
+              <a class="anchor-link" href="#button" aria-label="本节链接"><svg class="ic"><use href="#i-external"></use></svg></a>
+            </div>
+          </div>
+
+          <div class="card card--pad reveal">
+            <div class="btn-row">
+              <span class="btn-row__label">Primary</span>
+              <button class="btn btn--primary" type="button">确认保存</button>
+              <button class="btn btn--primary" type="button"><svg class="ic"><use href="#i-check"></use></svg>已发布</button>
+              <button class="btn btn--primary" type="button" disabled>禁用态</button>
+            </div>
+            <div class="btn-row">
+              <span class="btn-row__label">Secondary</span>
+              <button class="btn btn--secondary" type="button">取消</button>
+              <button class="btn btn--secondary" type="button" disabled>禁用态</button>
+            </div>
+            <div class="btn-row">
+              <span class="btn-row__label">Outline</span>
+              <button class="btn btn--outline" type="button">查看血缘</button>
+            </div>
+            <div class="btn-row">
+              <span class="btn-row__label">Ghost</span>
+              <button class="btn btn--ghost" type="button" aria-label="更多操作"><svg class="ic"><use href="#i-sliders"></use></svg></button>
+              <button class="btn btn--ghost" type="button" aria-label="复制"><svg class="ic"><use href="#i-copy"></use></svg></button>
+            </div>
+            <div class="btn-row">
+              <span class="btn-row__label">Danger</span>
+              <button class="btn btn--danger" type="button">删除指标</button>
+            </div>
+            <div class="btn-row">
+              <span class="btn-row__label">Sizes</span>
+              <button class="btn btn--primary btn--sm" type="button">sm 32px</button>
+              <button class="btn btn--primary" type="button">md 40px</button>
+              <button class="btn btn--primary btn--lg" type="button">lg 48px</button>
+            </div>
+          </div>
+
+          <div class="split-2 mt-4">
+            <div class="card card--pad reveal">
+              <div class="card-title"><h3>五态演示<small>states</small></h3></div>
+              <div class="state-demo">
+                <span class="demo-pill">默认</span>
+                <span class="demo-pill demo-pill--hover">悬停</span>
+                <span class="demo-pill demo-pill--focus">聚焦</span>
+                <span class="demo-pill demo-pill--active">按下</span>
+                <span class="demo-pill demo-pill--disabled">禁用</span>
+                <span class="demo-pill" style="display:inline-flex;gap:6px;align-items:center"><span class="spinner" style="border-color:rgba(37,99,235,.25);border-top-color:#2563eb"></span>加载</span>
+              </div>
+              <p class="note mt-4">加载态按钮宽度不变，避免布局抖动；禁用态移除 hover 与 active，并保留 <code>title</code> 说明原因。</p>
+            </div>
+            <div class="card card--pad reveal" style="--d:80ms">
+              <div class="card-title"><h3>使用规则<small>button rules</small></h3></div>
+              <div class="rules">
+                <div class="rule rule--must"><span class="rule__mark">✓</span><span>按钮文案用动词：保存 / 删除 / 同步，不用「确定」。</span></div>
+                <div class="rule rule--must"><span class="rule__mark">✓</span><span>底部操作区 <code>justify-end gap-3</code>，主操作在最右。</span></div>
+                <div class="rule rule--must"><span class="rule__mark">✓</span><span>纯图标按钮必须有 <code>aria-label</code>，热区 ≥ 32×32px。</span></div>
+                <div class="rule rule--no"><span class="rule__mark">✕</span><span>禁止一屏出现两个 Primary，禁止用危险按钮承载普通操作。</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 08 表单 ============ -->
+      <section class="section" id="form">
+        <div class="section__inner">
+          <div class="sec-head">
+            <div>
+              <span class="sec-head__num">08 / FORM</span>
+              <h2><svg class="ic"><use href="#i-form"></use></svg>表单</h2>
+              <p>输入框默认浅灰底，聚焦变白 + 蓝色描边——「底色由灰变白」是激活的主信号。试试提交空表单。</p>
+            </div>
+            <div class="sec-head__aside">
+              <a class="anchor-link" href="#form" aria-label="本节链接"><svg class="ic"><use href="#i-external"></use></svg></a>
+            </div>
+          </div>
+
+          <div class="split-2">
+            <div class="card card--pad reveal">
+              <div class="card-title">
+                <h3>新建指标<small>form fields</small></h3>
+                <span class="badge badge--info">示例</span>
+              </div>
+              <form class="form-grid" id="demoForm" novalidate>
+                <div class="field field--full" id="fieldName">
+                  <div class="field__top">
+                    <label class="field__label" for="inputName"><span class="req">*</span>指标名称</label>
+                    <span class="field__hint">2–24 个字符</span>
+                  </div>
+                  <input class="input" id="inputName" name="name" type="text" placeholder="例如：日活跃用户数" aria-describedby="errName">
+                  <p class="field__error" id="errName"><svg class="ic"><use href="#i-alert"></use></svg>请填写指标名称，长度 2–24 个字符</p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="selectSource">数据源</label>
+                  <select class="select" id="selectSource">
+                    <option>数仓 · dws_user_daily</option>
+                    <option>数仓 · dwd_order_detail</option>
+                    <option>实时流 · kafka_user_event</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="inputSearch">口径检索</label>
+                  <div class="search-wrap">
+                    <svg class="ic"><use href="#i-search"></use></svg>
+                    <input class="input" id="inputSearch" type="search" placeholder="搜索已有口径…">
+                  </div>
+                </div>
+
+                <div class="field field--full">
+                  <div class="field__top">
+                    <label class="field__label" for="inputDesc">口径说明</label>
+                    <span class="field__hint">选填</span>
+                  </div>
+                  <textarea class="textarea" id="inputDesc" rows="3" placeholder="描述计算逻辑、过滤条件与更新频率…"></textarea>
+                </div>
+
+                <div class="field field--full">
+                  <label class="check"><input type="checkbox" checked>同步写入指标字典，并生成血缘关系</label>
+                </div>
+
+                <div class="field field--full form-actions">
+                  <button class="btn btn--secondary" type="button" id="openDrawer">抽屉中编辑</button>
+                  <button class="btn btn--primary" type="submit">校验并保存</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="stack-4 reveal" style="--d:80ms">
+              <div class="card card--pad">
+                <div class="card-title"><h3>状态定义<small>field states</small></h3></div>
+                <div class="rules">
+                  <div class="rule rule--must"><span class="rule__mark">✓</span><span>默认 <code>bg-slate-50</code> → 聚焦 <code>bg-white</code> + 蓝边 + 3px ring。</span></div>
+                  <div class="rule rule--must"><span class="rule__mark">✓</span><span>错误：红边框 + 底部文案 + 图标，同时设 <code>aria-invalid</code>。</span></div>
+                  <div class="rule rule--must"><span class="rule__mark">✓</span><span>每个控件必须有关联 <code>label</code>，不依赖 placeholder 当标签。</span></div>
+                  <div class="rule rule--no"><span class="rule__mark">✕</span><span>禁止只靠颜色表达错误，必须有文字说明。</span></div>
+                </div>
+              </div>
+
+              <div class="card card--pad">
+                <span class="eyebrow-label">Inline Error</span>
+                <div class="tone tone--danger" style="margin-top:10px;border-radius:12px;padding:9px 12px;display:flex;font-weight:600">
+                  <svg class="ic" style="width:14px;height:14px;flex:0 0 auto"><use href="#i-alert"></use></svg>
+                  该指标编码已被占用，请更换后重试
+                </div>
+                <p class="note mt-4">错误文案 = 原因 + 下一步，不出现「出错了」这类无信息文案。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 09 卡片族 ============ -->
+      <section class="section" id="card">
+        <div class="section__inner">
+          <div class="sec-head">
+            <div>
+              <span class="sec-head__num">09 / CARD</span>
+              <h2><svg class="ic"><use href="#i-card"></use></svg>卡片族</h2>
+              <p>卡片是信息密度的容器。白底 + 1px 浅边 + 一级阴影是固定三件套，悬停只做「轻微前移」。</p>
+            </div>
+            <div class="sec-head__aside">
+              <a class="anchor-link" href="#card" aria-label="本节链接"><svg class="ic"><use href="#i-external"></use></svg></a>
+            </div>
+          </div>
+
+          <div class="grid g3">
+            <article class="card card--hover surface-demo reveal">
+              <div class="card-title" style="margin:0">
+                <h3>SurfaceCard<small>标准卡片</small></h3>
+                <span class="badge badge--neutral">基础</span>
+              </div>
+              <p>承载图表、表格与表单区块。内边距 24px，内部先定 padding 再排内容，不用 margin 拼凑。</p>
+              <div class="meta-row"><span>rounded 16</span><span>·</span><span>shadow L1</span><span>·</span><span>border slate-100</span></div>
+            </article>
+
+            <article class="card card--hover surface-demo reveal" style="--d:60ms">
+              <div class="card-title" style="margin:0">
+                <h3>StatCard<small>指标卡片</small></h3>
+                <span class="kpi__trend">+12.4%</span>
+              </div>
+              <div class="kpi__icon"><svg class="ic"><use href="#i-users"></use></svg></div>
+              <div>
+                <div class="kpi__label">日活用户</div>
+                <div class="kpi__value">128,406</div>
+              </div>
+              <div class="meta-row"><span>主色实心图标底</span></div>
+            </article>
+
+            <article class="card card--hover surface-demo reveal" style="--d:120ms">
+              <div class="card-title" style="margin:0">
+                <h3>EmptyCard<small>空态卡片</small></h3>
+                <span class="badge badge--warning">待接入</span>
+              </div>
+              <div class="empty" style="padding:12px 0 0">
+                <div class="empty__icon"><svg class="ic"><use href="#i-inbox"></use></svg></div>
+                <b>还没有数据源</b>
+                <p>接入第一个数据源后，这里会显示健康度</p>
+                <button class="btn btn--outline btn--sm" type="button">接入数据源</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="split-2 mt-4">
+            <div class="card card--pad reveal">
+              <div class="card-title">
+                <h3>SelectableCard<small>点选试试</small></h3>
+                <span class="badge badge--neutral">accent 5 色</span>
+              </div>
+              <div class="grid g3" style="gap:10px">
+                <button class="pick" type="button" aria-pressed="true"
+                        style="--accent-bg:#eff6ff;--accent-c:#60a5fa;--accent-fg:#1e3a8a">
+                  <span class="pick__head"><span class="pick__title">语义层</span><span class="pick__mark"><svg class="ic"><use href="#i-check"></use></svg></span></span>
+                  <span class="pick__desc">面向业务的指标与术语</span>
+                </button>
+                <button class="pick" type="button" aria-pressed="false"
+                        style="--accent-bg:#ecfdf5;--accent-c:#34d399;--accent-fg:#064e3b">
+                  <span class="pick__head"><span class="pick__title">明细层</span><span class="pick__mark"><svg class="ic"><use href="#i-check"></use></svg></span></span>
+                  <span class="pick__desc">清洗后的宽表与事实表</span>
+                </button>
+                <button class="pick" type="button" aria-pressed="false"
+                        style="--accent-bg:#fffbeb;--accent-c:#fbbf24;--accent-fg:#78350f">
+                  <span class="pick__head"><span class="pick__title">应用层</span><span class="pick__mark"><svg class="ic"><use href="#i-check"></use></svg></span></span>
+                  <span class="pick__desc">看板、报表与 API 服务</span>
+                </button>
+              </div>
+              <p class="note mt-4">选中态同时改变边框、底色与标题色三个通道，不只靠颜色微差；切换时互斥。</p>
+            </div>
+
+            <div class="glass reveal" style="--d:80ms">
+              <div class="card-title">
+                <h3 style="font-size:16px;font-weight:700">数据成熟度<small>GlassPanel · 自评</small></h3>
+                <span class="badge badge--success score__tag"><i class="badge__dot"></i>良好</span>
+              </div>
+              <div class="score">
+                <span class="score__num" data-count="86">86</span>
+                <span class="score__max">/100</span>
+              </div>
+              <div class="progress" style="margin-bottom:14px"><div class="progress__fill" data-progress="86" style="--c:#2563eb"></div></div>
+              <div class="metric-line"><span class="metric-line__label"><i class="metric-line__dot" style="--c:#60a5fa"></i>口径统一</span><span class="metric-line__value">92</span></div>
+              <div class="metric-line"><span class="metric-line__label"><i class="metric-line__dot" style="--c:#34d399"></i>血缘完整</span><span class="metric-line__value">84</span></div>
+              <div class="metric-line"><span class="metric-line__label"><i class="metric-line__dot" style="--c:#a78bfa"></i>指标复用</span><span class="metric-line__value">78</span></div>
+              <div class="metric-line"><span class="metric-line__label"><i class="metric-line__dot" style="--c:#f59e0b"></i>更新时效</span><span class="metric-line__value">90</span></div>
+              <div class="advice">优先补齐「指标复用」短板：把高频口径沉淀到语义层，预计可减少 30% 重复建模。</div>
+            </div>
+          </div>
+
+          <p class="eyebrow-label mt-6" style="margin-bottom:10px">KPI 指标行 · 最多 8 列</p>
+          <div class="kpi">
+            <div class="kpi__card reveal">
+              <div class="kpi__icon"><svg class="ic"><use href="#i-database"></use></svg></div>
+              <div class="kpi__label">接入数据源</div>
+              <div class="kpi__value">128 <span class="kpi__trend">+6</span></div>
+            </div>
+            <div class="kpi__card reveal" style="--d:60ms">
+              <div class="kpi__icon" style="--tint:#ecfdf5;--ink:#059669"><svg class="ic"><use href="#i-chart"></use></svg></div>
+              <div class="kpi__label">指标总数</div>
+              <div class="kpi__value">2,461 <span class="kpi__trend">+3.8%</span></div>
+            </div>
+            <div class="kpi__card reveal" style="--d:120ms">
+              <div class="kpi__icon" style="--tint:#f5f3ff;--ink:#7c3aed"><svg class="ic"><use href="#i-bolt"></use></svg></div>
+              <div class="kpi__label">今日查询</div>
+              <div class="kpi__value">18.4k <span class="kpi__trend">+1.2k</span></div>
+            </div>
+            <div class="kpi__card reveal" style="--d:180ms">
+              <div class="kpi__icon" style="--tint:#fffbeb;--ink:#b45309"><svg class="ic"><use href="#i-clock"></use></svg></div>
+              <div class="kpi__label">平均响应</div>
+              <div class="kpi__value">320ms <span class="kpi__trend kpi__trend--down">+12ms</span></div>
+            </div>
+          </div>
+
+          <div class="card card--pad mt-4 reveal">
+            <div class="card-title">
+              <h3>CapabilityCard<small>能力卡片 · 26px 圆角</small></h3>
+              <span class="badge badge--info">悬停上浮 3px</span>
+            </div>
+            <div class="grid g4">
+              <article class="capability" style="--ink:#0ea5e9;--tint:#e0f2fe">
+                <div class="capability__icon"><svg class="ic"><use href="#i-search"></use></svg></div>
+                <h4>语义查询</h4>
+                <p>用自然语言提问，自动生成可追溯的 SQL。</p>
+                <span class="capability__more">了解详情<svg class="ic"><use href="#i-arrow-right"></use></svg></span>
+              </article>
+              <article class="capability" style="--ink:#7c3aed;--tint:#ede9fe">
+                <div class="capability__icon"><svg class="ic"><use href="#i-chart"></use></svg></div>
+                <h4>报表生成</h4>
+                <p>从指标与维度一键生成看板草稿。</p>
+                <span class="capability__more">了解详情<svg class="ic"><use href="#i-arrow-right"></use></svg></span>
+              </article>
+              <article class="capability" style="--ink:#059669;--tint:#d1fae5">
+                <div class="capability__icon"><svg class="ic"><use href="#i-database"></use></svg></div>
+                <h4>数据建模</h4>
+                <p>可视化编辑维度、度量与血缘关系。</p>
+                <span class="capability__more">了解详情<svg class="ic"><use href="#i-arrow-right"></use></svg></span>
+              </article>
+              <article class="capability" style="--ink:#b45309;--tint:#fef3c7">
+                <div class="capability__icon"><svg class="ic"><use href="#i-bell"></use></svg></div>
+                <h4>智能预警</h4>
+                <p>阈值波动自动通知，附归因线索。</p>
+                <span class="capability__more">了解详情<svg class="ic"><use href="#i-arrow-right"></use></svg></span>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 10 数据展示 ============ -->
+      <section class="section" id="data">
+        <div class="section__inner">
+          <div class="sec-head">
+            <div>
+              <span class="sec-head__num">10 / DATA DISPLAY</span>
+              <h2><svg class="ic"><use href="#i-chart"></use></svg>数据展示</h2>
+              <p>表格、徽章、进度条与图谱节点。数值列右对齐并使用等宽字体，保证纵向可比。</p>
+            </div>
+            <div class="sec-head__aside">
+              <a class="anchor-link" href="#data" aria-label="本节链接"><svg class="ic"><use href="#i-external"></use></svg></a>
+            </div>
+          </div>
+
+          <div class="card reveal" style="overflow:hidden">
+            <div class="card--pad" style="padding-bottom:14px">
+              <div class="card-title" style="margin:0">
+                <h3>核心指标清单<small>table · hover 行高亮</small></h3>
+                <div class="btn-row" style="padding:0;border:0;gap:8px">
+                  <button class="copy-btn" data-copy-target="#dataTable" type="button"><svg class="ic"><use href="#i-copy"></use></svg>复制表格</button>
+                </div>
+              </div>
+            </div>
+            <div class="table-wrap" style="border:0;border-radius:0;border-top:1px solid var(--border)">
+              <table class="data" id="dataTable">
+                <thead>
+                  <tr>
+                    <th scope="col">指标</th>
+                    <th scope="col">归属组</th>
+                    <th scope="col">更新频率</th>
+                    <th scope="col" style="text-align:right">今日查询</th>
+                    <th scope="col">状态</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="cell-name">用户留存率<span class="cell-sub">metric_user_retention</span></td>
+                    <td>增长组</td>
+                    <td>日</td>
+                    <td class="num">12,480</td>
+                    <td><span class="badge badge--success"><i class="badge__dot"></i>正常</span></td>
+                  </tr>
+                  <tr>
+                    <td class="cell-name">GMV 口径<span class="cell-sub">metric_gmv_caliber</span></td>
+                    <td>交易组</td>
+                    <td>实时</td>
+                    <td class="num">9,120</td>
+                    <td><span class="badge badge--warning"><i class="badge__dot"></i>待确认</span></td>
+                  </tr>
+                  <tr>
+                    <td class="cell-name">活跃门店<span class="cell-sub">metric_active_store</span></td>
+                    <td>运营组</td>
+                    <td>小时</td>
+                    <td class="num">6,734</td>
+                    <td><span class="badge badge--success"><i class="badge__dot"></i>正常</span></td>
+                  </tr>
+                  <tr>
+                    <td class="cell-name">履约时效<span class="cell-sub">metric_delivery_sla</span></td>
+                    <td>供应链</td>
+                    <td>日</td>
+                    <td class="num">2,180</td>
+                    <td><span class="badge badge--danger"><i class="badge__dot"></i>延迟</span></td>
+                  </tr>
+                  <tr>
+                    <td class="cell-name">渠道 ROI<span class="cell-sub">metric_channel_roi</span></td>
+                    <td>市场组</td>
+                    <td>周</td>
+                    <td class="num">806</td>
+                    <td><span class="badge badge--neutral"><i class="badge__dot"></i>未分类</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="split-2 mt-4">
+            <div class="stack-4 reveal">
+              <div class="card card--pad">
+                <div class="card-title"><h3>标签与徽章<small>badge · 5 色</small></h3></div>
+                <div class="badge-set">
+                  <span class="badge badge--neutral">未分类</span>
+                  <span class="badge badge--info">主色标签</span>
+                  <span class="badge badge--success">同步成功</span>
+                  <span class="badge badge--warning">阈值临近</span>
+                  <span class="badge badge--danger">已失效</span>
+                  <span class="badge badge--info"><i class="badge__dot"></i>进行中</span>
+                </div>
+                <p class="note mt-4">统一全圆角、高度 20–22px、字重不超过 500，与按钮的 700 形成明确区分。</p>
+              </div>
+
+              <div class="card card--pad">
+                <div class="card-title"><h3>进度与指标行<small>progress / metric row</small></h3></div>
+                <div class="progress-row">
+                  <span class="progress-row__label">指标复用率</span>
+                  <div class="progress"><div class="progress__fill" data-progress="78" style="--c:#2563eb"></div></div>
+                  <span class="progress-row__value">78%</span>
+                </div>
+                <div class="progress-row">
+                  <span class="progress-row__label">血缘覆盖率</span>
+                  <div class="progress"><div class="progress__fill" data-progress="64" style="--c:#10b981"></div></div>
+                  <span class="progress-row__value">64%</span>
+                </div>
+                <div class="progress-row">
+                  <span class="progress-row__label">口径统一度</span>
+                  <div class="progress"><div class="progress__fill" data-progress="92" style="--c:#8b5cf6"></div></div>
+                  <span class="progress-row__value">92%</span>
+                </div>
+                <div class="metric-line" style="border-top:1px dashed var(--border-soft);margin-top:6px;padding-top:10px">
+                  <span class="metric-line__label"><i class="metric-line__dot" style="--c:#60a5fa"></i>同比昨日查询</span>
+                  <span class="metric-line__value">+ 1,284</span>
+                </div>
+                <div class="metric-line">
+                  <span class="metric-line__label"><i class="metric-line__dot" style="--c:#f87171"></i>失败任务</span>
+                  <span class="metric-line__value">3</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stack-4">
+            <div class="card card--pad reveal" style="--d:80ms">
+              <div class="card-title">
+                <h3>知识图谱节点<small>radius 30 / 40 / 60 / 75 / 90</small></h3>
+                <span class="badge badge--neutral">同图 ≤ 3 档</span>
+              </div>
+              <div class="nodes">
+                <div class="node"><span class="node__ball" style="--d:30px;--c:#c4b5fd"></span><span>人员 30</span></div>
+                <div class="node"><span class="node__ball" style="--d:40px;--c:#93c5fd"></span><span>术语 40</span></div>
+                <div class="node"><span class="node__ball" style="--d:60px;--c:#fdba74"></span><span>指标 60</span></div>
+                <div class="node"><span class="node__ball" style="--d:75px;--c:#86efac"></span><span>资产 75</span></div>
+                <div class="node"><span class="node__ball" style="--d:90px;--c:#fca5a5"></span><span>领域 90</span></div>
+              </div>
+              <p class="note mt-4">节点半径表达重要性，颜色表达类型；图例统一右对齐，悬停时关联边升为 2px 浅蓝。</p>
+            </div>
+
+            <div class="card card--pad reveal" style="--d:140ms">
+              <div class="card-title"><h3>图表绘制参数<small>recharts</small></h3><span class="badge badge--neutral">统一 Tooltip</span></div>
+              <div class="meta-row" style="margin-bottom:10px"><span>grid #f1f5f9 · dash 3 3</span><span>·</span><span>axis 12px #94a3b8</span></div>
+              <div class="metric-line"><span class="metric-line__label">柱状圆角</span><span class="metric-line__value">[8, 8, 0, 0]</span></div>
+              <div class="metric-line"><span class="metric-line__label">环形图内外径</span><span class="metric-line__value">56 / 94</span></div>
+              <div class="metric-line"><span class="metric-line__label">扇区间距</span><span class="metric-line__value">padding 3</span></div>
+              <div class="metric-line"><span class="metric-line__label">空图处理</span><span class="metric-line__value">保留坐标轴 + 空态</span></div>
+              <div class="advice">Tooltip 统一白底、16px 圆角与蓝色发光阴影，与卡片体系保持同一套深度语言。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 11 反馈与状态 ============ -->
+      <section class="section" id="feedback">
+        <div class="section__inner">
+          <div class="sec-head">
+            <div>
+              <span class="sec-head__num">11 / FEEDBACK</span>
+              <h2><svg class="ic"><use href="#i-bell"></use></svg>反馈与状态</h2>
+              <p>加载用 Loader、失败用 Error + 重试、无数据用 EmptyState + 引导、操作结果用 Toast——四者职责不可混用。</p>
+            </div>
+            <div class="sec-head__aside">
+              <a class="anchor-link" href="#feedback" aria-label="本节链接"><svg class="ic"><use href="#i-external"></use></svg></a>
+            </div>
+          </div>
+
+          <div class="split-2">
+            <div class="card card--pad reveal">
+              <div class="card-title">
+                <h3>Toast 通知<small>点击触发真实提示</small></h3>
+                <span class="badge badge--info">z-index 9999</span>
+              </div>
+              <div class="badge-set">
+                <button class="btn btn--secondary" type="button" data-toast="success">成功提示</button>
+                <button class="btn btn--secondary" type="button" data-toast="info">信息提示</button>
+                <button class="btn btn--secondary" type="button" data-toast="error">错误提示</button>
+              </div>
+              <p class="note mt-4">顶部居中、3s 自动消失、可手动关闭。颜色与文案同时表达状态，不只靠颜色。</p>
+              <div class="mt-4">
+                <span class="eyebrow-label" style="margin-bottom:8px">状态点 · 8×8px + 同色发光</span>
+                <div class="status-line"><i class="status-dot" style="--c:#22c55e"></i><b>运行正常</b><em>ok</em></div>
+                <div class="status-line"><i class="status-dot" style="--c:#f59e0b"></i><b>阈值临近</b><em>warn</em></div>
+                <div class="status-line"><i class="status-dot" style="--c:#ef4444"></i><b>同步失败</b><em>err</em></div>
+                <div class="status-line"><i class="status-dot" style="--c:#3b82f6"></i><b>正在连接</b><em>loading</em></div>
+                <div class="status-line"><i class="status-dot" style="--c:#94a3b8"></i><b>等待调度</b><em>pending</em></div>
+              </div>
+            </div>
+
+            <div class="grid g2 reveal" style="--d:60ms;align-content:start">
+              <div class="card card--tight">
+                <span class="eyebrow-label">SectionLoader</span>
+                <div class="loader-dots"><span></span><span></span><span></span></div>
+                <p class="note" style="text-align:center">超过 300ms 才出现，避免闪烁</p>
+              </div>
+              <div class="card card--tight">
+                <span class="eyebrow-label">Skeleton</span>
+                <div style="padding:12px 0 4px">
+                  <div class="skeleton" style="width:60%"></div>
+                  <div class="skeleton" style="width:92%"></div>
+                  <div class="skeleton" style="width:78%"></div>
+                  <div class="skeleton" style="width:44%"></div>
+                </div>
+                <p class="note">形状贴近真实内容</p>
+              </div>
+              <div class="card card--tight">
+                <span class="eyebrow-label">EmptyState</span>
+                <div class="empty" style="padding:14px 0 4px">
+                  <div class="empty__icon" style="width:42px;height:42px"><svg class="ic"><use href="#i-inbox"></use></svg></div>
+                  <b>暂无血缘数据</b>
+                  <p>从左侧选择一个指标开始</p>
+                </div>
+              </div>
+              <div class="card card--tight">
+                <span class="eyebrow-label">SectionError</span>
+                <div class="error-box" style="padding:16px 0 4px">
+                  <svg class="ic"><use href="#i-alert"></use></svg>
+                  <p>查询超时，请重试</p>
+                  <button class="btn btn--secondary btn--sm" type="button">重新加载</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 12 交互状态 ============ -->
+      <section class="section" id="states">
+        <div class="section__inner">
+          <div class="sec-head">
+            <div>
+              <span class="sec-head__num">12 / STATES</span>
+              <h2><svg class="ic"><use href="#i-check-square"></use></svg>交互状态</h2>
+              <p>每个可交互元素都必须完整定义七态。少一个状态，就会在真实使用中露出一处「没做完」。</p>
+            </div>
+            <div class="sec-head__aside">
+              <a class="anchor-link" href="#states" aria-label="本节链接"><svg class="ic"><use href="#i-external"></use></svg></a>
+            </div>
+          </div>
+
+          <div class="state-grid reveal">
+            <div class="state-grid__row">
+              <span>状态</span><span>视觉手段</span><span>触发条件</span>
+            </div>
+            <div class="state-grid__row">
+              <span class="state-name"><span class="state-chip">01</span>Default</span>
+              <span>基础样式，无额外装饰</span>
+              <span><code>—</code></span>
+            </div>
+            <div class="state-grid__row">
+              <span class="state-name"><span class="state-chip">02</span>Hover</span>
+              <span>背景 +1 档 / 边框升一档 / 阴影 L1→L2</span>
+              <span><code>mouseenter</code>（移动端禁用）</span>
+            </div>
+            <div class="state-grid__row">
+              <span class="state-name"><span class="state-chip">03</span>Focus</span>
+              <span>2px 蓝色 ring + 边框变蓝，必须键盘可见</span>
+              <span><code>Tab</code></span>
+            </div>
+            <div class="state-grid__row">
+              <span class="state-name"><span class="state-chip">04</span>Active</span>
+              <span>背景 -1 档或 <code>scale(.985)</code></span>
+              <span><code>mousedown</code></span>
+            </div>
+            <div class="state-grid__row">
+              <span class="state-name"><span class="state-chip">05</span>Selected</span>
+              <span>2px accent 边框 + 浅底 + 标题深色，至少两个通道</span>
+              <span>点选</span>
+            </div>
+            <div class="state-grid__row">
+              <span class="state-name"><span class="state-chip">06</span>Disabled</span>
+              <span><code>opacity .5</code> + <code>not-allowed</code>，不响应 hover</span>
+              <span><code>disabled</code></span>
+            </div>
+            <div class="state-grid__row">
+              <span class="state-name"><span class="state-chip">07</span>Loading</span>
+              <span>14px Spinner，保留按钮宽度防抖动</span>
+              <span>异步提交</span>
+            </div>
+          </div>
+
+          <div class="split-2 mt-4">
+            <div class="card card--pad reveal">
+              <div class="card-title"><h3>视觉对照<small>visual reference</small></h3></div>
+              <div class="state-demo">
+                <span class="demo-pill">默认</span>
+                <span class="demo-pill demo-pill--hover">悬停</span>
+                <span class="demo-pill demo-pill--focus">聚焦</span>
+                <span class="demo-pill demo-pill--active">按下</span>
+                <span class="demo-pill demo-pill--selected">已选中</span>
+                <span class="demo-pill demo-pill--disabled">禁用</span>
+              </div>
+              <p class="note mt-4">悬停位移不超过 4px，禁止放大、旋转或发光闪烁。</p>
+            </div>
+
+            <div class="card card--pad reveal" style="--d:80ms">
+              <div class="card-title"><h3>层级与键盘<small>z-index &amp; a11y</small></h3></div>
+              <div class="metric-line"><span class="metric-line__label">内容</span><span class="metric-line__value">0</span></div>
+              <div class="metric-line"><span class="metric-line__label">吸顶工具栏</span><span class="metric-line__value">10 – 20</span></div>
+              <div class="metric-line"><span class="metric-line__label">侧边栏 / 底部导航</span><span class="metric-line__value">30 – 40</span></div>
+              <div class="metric-line"><span class="metric-line__label">抽屉 / 遮罩</span><span class="metric-line__value">50</span></div>
+              <div class="metric-line"><span class="metric-line__label">危险确认弹窗</span><span class="metric-line__value">70</span></div>
+              <div class="metric-line"><span class="metric-line__label">Toast</span><span class="metric-line__value">9999</span></div>
+              <p class="note mt-4">抽屉打开时焦点移入并循环，关闭后回到触发元素；<code>Esc</code> 关闭，<code>Cmd/Ctrl + Enter</code> 提交。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 13 响应式 ============ -->
+      <section class="section" id="responsive">
+        <div class="section__inner">
+          <div class="sec-head">
+            <div>
+              <span class="sec-head__num">13 / RESPONSIVE</span>
+              <h2><svg class="ic"><use href="#i-monitor"></use></svg>响应式</h2>
+              <p>四个断点、逐元素降级。不做「把桌面版缩小」的伪移动端，而是重排信息优先级。</p>
+            </div>
+            <div class="sec-head__aside">
+              <a class="anchor-link" href="#responsive" aria-label="本节链接"><svg class="ic"><use href="#i-external"></use></svg></a>
+            </div>
+          </div>
+
+          <div class="split-2">
+            <div class="card card--pad reveal">
+              <div class="card-title"><h3>断点<small>breakpoints</small></h3><span class="badge badge--neutral">4 档</span></div>
+              <div class="break-row"><b>sm</b><span>640px</span><code>卡片 2 列</code></div>
+              <div class="break-row"><b>md</b><span>768px</span><code>筛选栏横排 · 隐藏底部导航 · KPI 4 列</code></div>
+              <div class="break-row"><b>lg</b><span>1024px</span><code>侧边栏展开 · 卡片 4 列</code></div>
+              <div class="break-row"><b>xl</b><span>1280px</span><code>KPI 8 列 · 不对称双栏 · 三图表行</code></div>
+              <p class="note mt-4">所有 Grid 必须有 <code>grid-cols-1</code> 兜底；移动端触摸目标 ≥ 44×44px。</p>
+            </div>
+
+            <div class="card card--pad reveal" style="--d:80ms">
+              <div class="card-title"><h3>设备形态<small>same content, different priority</small></h3></div>
+              <div class="devices">
+                <figure class="device">
+                  <div class="device__bar"><i></i><i></i><i></i><span>1280+</span></div>
+                  <div class="device__screen">
+                    <div class="screen-top"></div>
+                    <div class="screen-body">
+                      <div class="screen-rail"></div>
+                      <div class="screen-blocks">
+                        <div class="screen-grid screen-grid--8"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        <div class="screen-blocks--3" style="display:grid;gap:4px"><i></i><i></i><i></i></div>
+                      </div>
+                    </div>
+                  </div>
+                  <figcaption class="device__caption">桌面 · 8 列 KPI</figcaption>
+                </figure>
+
+                <figure class="device">
+                  <div class="device__bar"><i></i><i></i><i></i><span>768</span></div>
+                  <div class="device__screen">
+                    <div class="screen-top"></div>
+                    <div class="screen-body" style="grid-template-columns:14px 1fr">
+                      <div class="screen-rail"></div>
+                      <div class="screen-blocks">
+                        <div class="screen-grid screen-grid--4"><i></i><i></i><i></i><i></i></div>
+                        <div class="screen-blocks--1" style="display:grid;gap:4px"><i></i><i></i></div>
+                      </div>
+                    </div>
+                  </div>
+                  <figcaption class="device__caption">平板 · 折叠侧栏</figcaption>
+                </figure>
+
+                <figure class="device">
+                  <div class="device__bar"><i></i><i></i><span>375</span></div>
+                  <div class="device__screen">
+                    <div class="screen-top"></div>
+                    <div class="screen-grid screen-grid--2"><i></i><i></i></div>
+                    <div class="screen-blocks--1" style="display:grid;gap:4px"><i></i><i></i><i></i></div>
+                  </div>
+                  <figcaption class="device__caption">移动 · 2 列 + 底部导航</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <div class="state-grid state-grid--plain mt-4 reveal">
+            <div class="state-grid__row">
+              <span>元素</span><span>桌面 ≥1280</span><span>移动 &lt;768</span>
+            </div>
+            <div class="state-grid__row">
+              <span class="state-name">侧边栏</span><span>展开 256 / 折叠 80</span><span>隐藏，改抽屉导航</span>
+            </div>
+            <div class="state-grid__row">
+              <span class="state-name">KPI 行</span><span>8 列</span><span>2 列</span>
+            </div>
+            <div class="state-grid__row">
+              <span class="state-name">表格</span><span>完整展示</span><span>横向滚动 + 首列吸附</span>
+            </div>
+            <div class="state-grid__row">
+              <span class="state-name">抽屉</span><span>480px 右侧</span><span>全屏</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 14 令牌与代码 ============ -->
+      <section class="section" id="tokens">
+        <div class="section__inner">
+          <div class="sec-head">
+            <div>
+              <span class="sec-head__num">14 / TOKENS</span>
+              <h2><svg class="ic"><use href="#i-code"></use></svg>令牌与代码</h2>
+              <p>规范的最后一步是变成代码。令牌层单一真相源，改一处全站生效，组件不硬编码色值。</p>
+            </div>
+            <div class="sec-head__aside">
+              <a class="anchor-link" href="#tokens" aria-label="本节链接"><svg class="ic"><use href="#i-external"></use></svg></a>
+            </div>
+          </div>
+
+          <div class="split-2">
+            <div class="code-card reveal">
+              <div class="code-card__head">
+                <span class="code-card__name"><svg class="ic"><use href="#i-code"></use></svg>tokens.css</span>
+                <button class="copy-btn" type="button" data-copy-target="#codeCss"><svg class="ic"><use href="#i-copy"></use></svg>复制</button>
+              </div>
+<pre class="code" id="codeCss"><code><span class="c">/* 语义令牌：组件只消费变量 */</span>
+<span class="k">:root</span> {
+  <span class="p">--background</span>: <span class="v">#f8fafc</span>;
+  <span class="p">--foreground</span>: <span class="v">#0f172a</span>;
+  <span class="p">--primary</span>: <span class="v">#2563eb</span>;
+  <span class="p">--border</span>: <span class="v">#e2e8f0</span>;
+
+  <span class="p">--radius</span>: <span class="s">12px</span>;
+  <span class="p">--radius-card</span>: <span class="s">16px</span>;
+
+  <span class="p">--shadow-sm</span>: <span class="s">0 1px 2px rgba(15,23,42,.04)</span>;
+  <span class="p">--shadow-md</span>: <span class="s">0 4px 12px rgba(15,23,42,.08)</span>;
+  <span class="p">--shadow-blue</span>: <span class="s">0 12px 32px rgba(37,99,235,.12)</span>;
+
+  <span class="p">--ease</span>: <span class="s">cubic-bezier(.4,0,.2,1)</span>;
+}</code></pre>
+            </div>
+
+            <div class="code-card reveal" style="--d:60ms">
+              <div class="code-card__head">
+                <span class="code-card__name"><svg class="ic"><use href="#i-code"></use></svg>tailwind.config.js</span>
+                <button class="copy-btn" type="button" data-copy-target="#codeTw"><svg class="ic"><use href="#i-copy"></use></svg>复制</button>
+              </div>
+<pre class="code" id="codeTw"><code><span class="k">theme</span>: {
+  <span class="k">extend</span>: {
+    <span class="p">colors</span>: {
+      <span class="p">primary</span>: <span class="s">'var(--primary)'</span>,
+      <span class="p">border</span>: <span class="s">'var(--border)'</span>,
+      <span class="p">success</span>: <span class="s">'var(--success)'</span>,
+    },
+    <span class="p">borderRadius</span>: {
+      <span class="p">xl</span>: <span class="s">'12px'</span>,
+      <span class="p">'2xl'</span>: <span class="s">'16px'</span>,
+      <span class="p">'3xl'</span>: <span class="s">'24px'</span>,
+    },
+    <span class="p">boxShadow</span>: {
+      <span class="p">blue</span>: <span class="s">'0 12px 32px rgba(37,99,235,.12)'</span>,
+    },
+  },
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="split-2 mt-4">
+            <div class="code-card reveal" style="grid-column:1/-1">
+              <div class="code-card__head">
+                <span class="code-card__name"><svg class="ic"><use href="#i-sparkles"></use></svg>prompt-guide.md · 给 AI 的生成指令</span>
+                <button class="copy-btn" type="button" data-copy-target="#codePrompt"><svg class="ic"><use href="#i-copy"></use></svg>复制</button>
+              </div>
+<pre class="code" id="codePrompt"><code>按「智能中台 UI 设计规范」生成页面：
+- 色彩：主色 #2563eb，中性 slate，页面底 #f8fafc，卡片白底 + 1px 浅边 + 一级阴影
+- 排版：Inter + PingFang SC，正文 14px，指标名 11px 大写 + 字距
+- 布局：侧边栏 256px + 主区 max-w-[1880px]，卡片间距 16px，区块间距 20px
+- 形状：按钮 12px，卡片 16px，弹窗 24px，标签全圆
+- 状态：hover 150ms 变色，focus 蓝色 ring，disabled 透明度 50%，异步按钮带 Spinner
+- 响应式：grid-cols-1 md:2 xl:4，移动端隐藏侧边栏改底部导航</code></pre>
+            </div>
+          </div>
+
+          <div class="card card--pad mt-4 reveal">
+            <div class="card-title">
+              <h3>交付自检清单<small>release checklist</small></h3>
+              <span class="badge badge--warning">发布前逐条打勾</span>
+            </div>
+            <div class="checklist">
+              <label><input type="checkbox" checked><span>颜色全部来自色板，无硬编码 hex</span></label>
+              <label><input type="checkbox" checked><span>正文 14px，最小字 12px，字体族不超过 2 种</span></label>
+              <label><input type="checkbox" checked><span>间距均为 4 的倍数，页面内边距符合档位</span></label>
+              <label><input type="checkbox" checked><span>圆角只用 8 / 12 / 16 / 24 / 26 / full 六档</span></label>
+              <label><input type="checkbox" checked><span>阴影只用 L1–L7，弹层使用二级以上阴影</span></label>
+              <label><input type="checkbox" checked><span>图标 24 viewBox / stroke 2 / currentColor</span></label>
+              <label><input type="checkbox"><span>每个交互元素具备七态，空态 / 错态 / 加载态齐全</span></label>
+              <label><input type="checkbox"><span>四个断点下无横向溢出，表格可横向滚动</span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 15 项目说明 ============ -->
+      <section class="section" id="about">
+        <div class="section__inner">
+          <div class="sec-head">
+            <div>
+              <span class="sec-head__num">15 / ABOUT</span>
+              <h2><svg class="ic"><use href="#i-sparkles"></use></svg>项目定位与技术亮点</h2>
+              <p>一份文档的价值不在于写得多全，而在于能不能被复用、被执行、被验证。</p>
+            </div>
+            <div class="sec-head__aside">
+              <a class="anchor-link" href="#about" aria-label="本节链接"><svg class="ic"><use href="#i-external"></use></svg></a>
+            </div>
+          </div>
+
+          <div class="split-2">
+            <div class="card card--pad reveal">
+              <span class="eyebrow-label" style="margin-bottom:10px">项目定位</span>
+              <p class="about-lead">
+                一套面向<strong>企业级数据产品</strong>的设计规范，同时也是它的<strong>可视化交付界面</strong>。
+                解决的问题很具体：规范停留在 Markdown 里难以对齐、组件示例与真实代码脱节、
+                设计决策无法被后来者复用。
+              </p>
+              <div class="quote mt-4">
+                它不是一个「好看的规范页」，而是一份可执行的契约：每一条规则都对应一个可交互的真实组件，
+                每一处颜色都来自同一个令牌源。文档与实现同源，才不会出现「文档写得对、代码做得错」。
+              </div>
+              <div class="stack-chips mt-4">
+                <span>HTML5</span>
+                <span>CSS Variables</span>
+                <span>Vanilla JS</span>
+                <span>requestAnimationFrame</span>
+                <span>Clipboard API</span>
+                <span>No Build</span>
+              </div>
+              <div class="meta-row mt-4">
+                <span>单人独立完成</span><span>·</span><span>设计 + 前端 + 文档</span><span>·</span><span>2026</span>
+              </div>
+            </div>
+
+            <div class="grid g2 reveal" style="--d:60ms;align-content:start">
+              <article class="highlight">
+                <div class="highlight__top"><span class="highlight__no">01</span><h3>令牌单一真相源</h3></div>
+                <p>48 个核心令牌（色彩 / 间距 / 圆角 / 阴影 / 缓动）收敛为 CSS 变量，组件只消费语义变量，换主题不改组件代码。</p>
+              </article>
+              <article class="highlight">
+                <div class="highlight__top"><span class="highlight__no">02</span><h3>零依赖零构建</h3></div>
+                <p>原生 HTML / CSS / JS 单页交付，无框架运行时与打包步骤，首屏资源小于 100KB，可直接静态托管。</p>
+              </article>
+              <article class="highlight">
+                <div class="highlight__top"><span class="highlight__no">03</span><h3>规范即演示</h3></div>
+                <p>30+ 可交互实例：复制色值、表单校验、抽屉、Toast、Tab 切换。文档与实现同源，杜绝走样。</p>
+              </article>
+              <article class="highlight">
+                <div class="highlight__top"><span class="highlight__no">04</span><h3>可访问性内建</h3></div>
+                <p>WCAG AA 对比度、44px 触摸目标、键盘焦点环与焦点陷阱、reduced-motion 降级，不做事后补丁。</p>
+              </article>
+              <article class="highlight">
+                <div class="highlight__top"><span class="highlight__no">05</span><h3>四断点降级</h3></div>
+                <p>桌面到移动逐元素定义降级策略：KPI 8→4→2 列、表格首列吸附、抽屉全屏、导航改抽屉。</p>
+              </article>
+              <article class="highlight">
+                <div class="highlight__top"><span class="highlight__no">06</span><h3>AI 协作友好</h3></div>
+                <p>内置 Prompt Guide，把规范压缩成可粘贴的系统指令，让 AI 生成界面时直接遵循令牌与状态约束。</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <div class="footer__id">
+          <div class="logo" aria-hidden="true">智</div>
+          <div>
+            <b>智能中台 UI 设计规范</b>
+            <span>v1.0 · 个人设计系统 · 2026</span>
+          </div>
+        </div>
+        <div class="footer__meta">
+          <span>14 色彩令牌 · 10 级字阶 · 6 档圆角 · 7 层阴影</span>
+          <a class="to-top" href="#main">回到顶部<svg class="ic"><use href="#i-arrow-up"></use></svg></a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</div>
+
+<!-- ============ 移动端目录 ============ -->
+<div class="mnav" id="mobileNav" aria-hidden="true">
+  <div class="mnav__backdrop" data-close-menu></div>
+  <div class="mnav__panel" role="dialog" aria-modal="true" aria-label="规范目录">
+    <div class="mnav__head">
+      <div class="sidebar__brand" style="padding:0;border:0">
+        <div class="logo" aria-hidden="true" style="width:32px;height:32px;font-size:15px">智</div>
+        <div class="brand__name">智能中台 UI 规范</div>
+      </div>
+      <button class="icon-btn" type="button" data-close-menu aria-label="关闭目录">
+        <svg class="ic" style="width:17px;height:17px"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+    <nav class="nav" aria-label="移动端目录">
+      <div class="nav__group">
+        <p class="nav__title" style="--dot:#2563eb">概览</p>
+        <a class="nav__link" href="#principles">设计原则</a>
+      </div>
+      <div class="nav__group">
+        <p class="nav__title" style="--dot:#10b981">基础</p>
+        <a class="nav__link" href="#color">色彩系统</a>
+        <a class="nav__link" href="#type">字体与排版</a>
+        <a class="nav__link" href="#space">间距与栅格</a>
+        <a class="nav__link" href="#shape">形状与深度</a>
+        <a class="nav__link" href="#motion">动效节奏</a>
+      </div>
+      <div class="nav__group">
+        <p class="nav__title" style="--dot:#8b5cf6">组件</p>
+        <a class="nav__link" href="#button">按钮</a>
+        <a class="nav__link" href="#form">表单</a>
+        <a class="nav__link" href="#card">卡片族</a>
+        <a class="nav__link" href="#data">数据展示</a>
+        <a class="nav__link" href="#feedback">反馈与状态</a>
+      </div>
+      <div class="nav__group">
+        <p class="nav__title" style="--dot:#f59e0b">规范</p>
+        <a class="nav__link" href="#states">交互状态</a>
+        <a class="nav__link" href="#responsive">响应式</a>
+        <a class="nav__link" href="#tokens">令牌与代码</a>
+      </div>
+      <div class="nav__group">
+        <p class="nav__title" style="--dot:#06b6d4">关于</p>
+        <a class="nav__link" href="#about">项目说明</a>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<!-- ============ 抽屉演示 ============ -->
+<div class="drawer" id="demoDrawer" aria-hidden="true">
+  <div class="drawer__backdrop" data-close-drawer></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer__head">
+      <div>
+        <h3 id="drawerTitle">新增项目配置</h3>
+        <p>抽屉宽度 480px · Esc 关闭 · 内容区独立滚动</p>
+      </div>
+      <button class="icon-btn" type="button" data-close-drawer aria-label="关闭抽屉">
+        <svg class="ic" style="width:17px;height:17px"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+    <div class="drawer__body">
+      <div class="drawer-section">
+        <div class="drawer-section__head">基础信息</div>
+        <div class="drawer-section__body">
+          <div class="field">
+            <label class="field__label" for="drawerName"><span class="req">*</span>项目名称</label>
+            <input class="input" id="drawerName" type="text" placeholder="例如：用户增长分析">
+          </div>
+          <div class="field">
+            <label class="field__label" for="drawerOwner">负责人</label>
+            <select class="select" id="drawerOwner">
+              <option>数据平台组 · 陈默</option>
+              <option>增长分析组 · 林一</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <div class="drawer-section__head">可见范围</div>
+        <div class="drawer-section__body">
+          <label class="check"><input type="checkbox" checked>团队成员可编辑</label>
+          <label class="check"><input type="checkbox">对全公司公开看板</label>
+        </div>
+      </div>
+    </div>
+    <div class="drawer__foot">
+      <button class="btn btn--secondary" type="button" data-close-drawer>取消</button>
+      <button class="btn btn--primary" type="button" data-close-drawer data-toast="success">保存配置</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-root" id="toastRoot" role="status" aria-live="polite"></div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
